@@ -18,7 +18,7 @@
 /*! \file ocat.c
  * This is the main file OnionCat. It initializes everything, runs all threads,
  * and finally terminates OnionCat again.
- * \date 2026/08/24
+ * \date 2026/11/30
  * \author Bernhard R. Fischer, <bf@abenteuerland.at>
  */
 
@@ -30,6 +30,8 @@
 
 //! flags to be set by signal handler
 volatile int sig_term_ = 0, sig_usr1_ = 0;
+//! option string for getopt(3)
+const char *optstring = "f:IA:abBCd:De:E:g:G:hHrRiJopl:t:T:s:SUu:V245:L:P:n:";
 
 
 static const char *enabled(int n)
@@ -337,18 +339,13 @@ void cleanup_system(void)
 }
 
 
-void parse_opt_early(int argc, char *argv_orig[])
+void parse_opt_early(int argc, char *argv[])
 {
    int c, optf = 0;
-   char *argv[argc + 1];
 
    log_debug("parse_opt_early()");
-   // argv array is copied to prevent the original one from being modified by
-   // getopt(). This behavior is at least true for Linux.
-   // FIXME: not sure if this is really necessary...I guess not...
-   memcpy(&argv, argv_orig, sizeof(char*) * (argc + 1));
    opterr = 0;
-   while ((c = getopt(argc, argv, "f:I")) != -1)
+   while ((c = getopt(argc, argv, optstring)) != -1)
    {
       log_debug("getopt(): c = %c, optind = %d, opterr = %d, optarg = \"%s\"", c, optind, opterr, SSTR(optarg));
       switch (c)
@@ -446,7 +443,7 @@ void parse_opt_late(int argc, char *argv[])
    log_debug("parse_opt_late()");
    opterr = 0;
    optind = 1;
-   while ((c = getopt(argc, argv, "A:")) != -1)
+   while ((c = getopt(argc, argv, optstring)) != -1)
    {
       log_debug("getopt(): c = %c, optind = %d, opterr = %d, optarg = \"%s\"", c, optind, opterr, SSTR(optarg));
       switch (c)
@@ -466,7 +463,7 @@ int parse_opt(int argc, char *argv[])
    log_debug("parse_opt()");
    opterr = 1;
    optind = 1;
-   while ((c = getopt(argc, argv, "f:IA:abBCd:De:E:g:G:hHrRiJopl:t:T:s:SUu:V245:L:P:n:")) != -1)
+   while ((c = getopt(argc, argv, optstring)) != -1)
    {
       log_debug("getopt(): c = %c, optind = %d, opterr = %d, optarg = \"%s\"", c, optind, opterr, SSTR(optarg));
       switch (c)
