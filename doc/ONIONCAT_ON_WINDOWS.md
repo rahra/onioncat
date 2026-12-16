@@ -47,10 +47,10 @@ doesn’t matter. Before running the Tor browser we have to configure it which i
 explained in the next section.
 
 Download the precompiled Windows 10 files of Onioncat from the [Releases on Github](https://github.com/rahra/onioncat/releases/).
-Unzip the archive.  Unzip the archive somewhere. In the directory are 4 files:
+Unzip the archive somewhere. In the directory are 4 files:
 
 * `ocat.bat` -- The batch file to run OnionCat. You have to edit it first.
-* `ocat.ext` -- The OnionCat executable which is run by the previous batch file.
+* `ocat.exe` -- The OnionCat executable which is run by the previous batch file.
 * `ocat-ifup.bat` -- This batch file configures the network device. It is run
   automatically by the OnionCat executable.
 * `cygwin1.dll` -- A DLL which the `ocat.exe` depends on.
