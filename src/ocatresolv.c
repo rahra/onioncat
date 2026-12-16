@@ -28,7 +28,7 @@
  *  used.
  *
  *  \author Bernhard Fischer <bf@abenteuerland.at>
- *  \date 2026/10/15
+ *  \date 2026/12/16
  */
 
 
@@ -390,12 +390,22 @@ int oc_proc_request(char *buf, int msglen, int buflen)
       dh->qr = 1;
       return msglen;
    }
-   dh->qr = 1;
-   dh->ad = 0;
 
    // get length of query name
    n = strlen((char*) (dh + 1)) + 1;
    log_debug("query name length = %d", n);
+
+   // safety check, max. name len = 255 according to RFC1035, or too long for a well-formed packet
+   if (n > 255 || n > msglen - (int) sizeof(*dh) - 2 - 2)
+   {
+      log_msg(LOG_INFO, "name format error");
+      dh->rcode = FORMERR;
+      dh->qr = 1;
+      return msglen;
+   }
+
+   dh->qr = 1;
+   dh->ad = 0;
 
    // remove EDSN0 .. FIXME: should be handled
    if (dh->arcount)
@@ -558,7 +568,7 @@ int oc_proc_response(const char *buf, int msglen, uint16_t org_id, const struct 
    msglen -= n + 2 + 2;
    n = oc_dn_len(buf, msglen);
 
-   if (*((uint16_t*) &buf[n]) != htons(T_PTR) || *((uint16_t*) &buf[n + 2]) != htons(C_IN))
+   if (n == -1 || *((uint16_t*) &buf[n]) != htons(T_PTR) || *((uint16_t*) &buf[n + 2]) != htons(C_IN))
    {
       log_msg(LOG_ERR, "malformed answer");
       return OCRES_EFORMAT;
@@ -671,7 +681,7 @@ void *oc_nameserver(void *p)
          continue;
 
       slen = sizeof(s6addr);
-      if ((len = recvfrom(fd, buf, sizeof(buf), 0, (struct sockaddr*) &s6addr, &slen)) == -1)
+      if ((len = recvfrom(fd, buf, sizeof(buf) - 1, 0, (struct sockaddr*) &s6addr, &slen)) == -1)
       {
          log_msg(LOG_ERR, "recvfrom() failed: %s", strerror(errno));
          continue;
@@ -681,7 +691,7 @@ void *oc_nameserver(void *p)
       log_debug("received %d bytes by %s", len, ssaddr.sstr_addr);
 
       // make sure that there is \0-termination in the buffer
-      buf[sizeof(buf) - 1] = '\0';
+      buf[len] = '\0';
 
       if ((len = oc_proc_request(buf, len, sizeof(buf))) == -1)
       {
@@ -743,7 +753,7 @@ int ocres_recv(ocres_state_t *orstate)
          continue;
 
       // process response
-      orstate->qry[i].code = oc_proc_response(buf, sizeof(buf), orstate->qry[i].id, &orstate->addr, orstate->qry[i].ns_src);
+      orstate->qry[i].code = oc_proc_response(buf, len, orstate->qry[i].id, &orstate->addr, orstate->qry[i].ns_src);
       host_stats_inc_ans(&orstate->qry[i].ns.sin6_addr, orstate->qry[i].code);
       orstate->qry[i].retry = DNS_MAX_RETRY + 1;
       orstate->cnt--;
