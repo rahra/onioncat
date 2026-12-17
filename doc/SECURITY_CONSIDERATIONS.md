@@ -189,7 +189,7 @@ Onioncat B in bi-directional mode and Onioncat A with random source IP. In the
 latter case Tor A does not have to have a hidden service configured. As a
 consequence in this setup, Onioncat A can never receive (incoming) connections.
 
-![SECURITY_CONSIDERATIONS_fig1.png](SECURITY_CONSIDERATIONS_fig1.png)
+![SECURITY_CONSIDERATIONS_fig1.png](img/SECURITY_CONSIDERATIONS_fig1.png)
 
 ## Crafting V2 Hash Collisions
 
