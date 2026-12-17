@@ -9,5 +9,11 @@ dist_doc_DATA = \
 					 SECURITY_CONSIDERATIONS_fig1.png \
 					 SECURITY_CONSIDERATIONS.md \
 					 SECURITY_ADVISORY_OC-2026-01.md \
-					 SECURITY_ADVISORY_OC-2026-01.md
+					 SECURITY_ADVISORY_OC-2026-01.md \
+					 Garlicat-HOWTO.md
+docimgdir = $(docdir)/img
+dist_docimg_DATA = \
+					 img/clienttunnel.png \
+					 img/destaddr.png \
+					 img/servertunnel.png
 
