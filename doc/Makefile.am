@@ -6,7 +6,7 @@ dist_doc_DATA = \
 					 ONIONCAT_ON_WINDOWS.md \
 					 SECURITY_CONSIDERATIONS.md \
 					 SECURITY_ADVISORY_OC-2026-01.md \
-					 SECURITY_ADVISORY_OC-2026-01.md \
+					 SECURITY_ADVISORY_OC-2026-02.md \
 					 Garlicat-HOWTO.md
 docimgdir = $(docdir)/img
 dist_docimg_DATA = \
