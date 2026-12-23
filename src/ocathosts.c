@@ -19,7 +19,7 @@
  * This file contains the code of the hosts file handling and OnionCat's
  * internal database of hosts.
  * \author Bernhard R. Fischer <bf@abenteuerland.at>
- * \dat 2026/10/15
+ * \dat 2026/12/23
  */
 
 #ifdef HAVE_CONFIG_H
@@ -806,7 +806,7 @@ int hosts_add_entry(const struct in6_addr *addr, const char *name, hsrc_t source
 int hosts_list(int fd)
 {
    char *buf;
-   size_t blen;
+   ssize_t blen;
 
    // get memory buffer
    blen = hosts_.hosts_ent_cnt * HOSTS_LINE_LENGTH_OUT;
